@@ -149,6 +149,15 @@ function HireContent() {
               </a>
             ))}
           </nav>
+          <a
+            href={locale === 'ko' ? '/creative-ai' : '/en/creative-ai'}
+            className="mt-5 inline-flex min-h-11 items-center rounded-md border border-[var(--border-hover)] px-4 py-2 text-sm font-semibold text-[var(--accent-text)] hover:underline"
+          >
+            {locale === 'ko'
+              ? 'Creative AI · 3D, 음악, 영상 작업 사례'
+              : 'Creative AI · 3D, music and video case studies'}{' '}
+            →
+          </a>
         </header>
 
         {/* Two offers, stated separately. A merged "open to opportunities"
