@@ -219,7 +219,6 @@ export const HOME_GROUPS: Record<'products' | 'games' | 'tools', string[]> = {
     'kl125-controller',
     'ai-4080-ops',
     'nag-coach',
-    'piano-scribe',
     'comfyui-web',
     'shipwright',
     'dont-touch',
