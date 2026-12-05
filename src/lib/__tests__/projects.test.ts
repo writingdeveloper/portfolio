@@ -234,7 +234,7 @@ describe('JuiceBar ledger refresh', () => {
   const ledger = projectsData.projects as Project[]
 
   it('keeps JuiceBar in the expanded portfolio ledger', () => {
-    expect(ledger).toHaveLength(43)
+    expect(ledger).toHaveLength(42)
     const juicebar = ledger.find((project) => project.slug === 'juicebar')
     expect(juicebar).toBeDefined()
     expect(juicebar?.github).toBe('https://github.com/writingdeveloper/JuiceBar')
