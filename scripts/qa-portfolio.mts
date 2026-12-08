@@ -84,7 +84,8 @@ try {
                 (await approach.locator('a[href*="/projects/"]').count()) === 3,
                 'Delivery examples must link three real case studies'
               )
-              const primary = page.locator('a[href="/resume/Sihyeong-Lee-Resume.pdf"]')
+              // Scoped to the résumé section: the header also links the same PDF as a download.
+              const primary = page.locator('#resume a[href="/resume/Sihyeong-Lee-Resume.pdf"]')
               assert(await primary.isVisible(), 'Primary résumé CTA missing')
               const colors = await primary.evaluate((el) => ({
                 bg: getComputedStyle(el).backgroundColor,
