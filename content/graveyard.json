@@ -1,6 +1,19 @@
 {
   "tombstones": [
     {
+      "name": "Piano Scribe",
+      "slug": "piano-scribe",
+      "bornAt": "2026",
+      "diedAt": "2026",
+      "causeOfDeath": "lost-interest",
+      "epitaphKo": "음원을 넣으면 피아노 악보가 나오던 채보 앱. 7월의 마지막 커밋 이후 조용해졌다.",
+      "epitaphEn": "Drop in a song, get piano sheet music back. It went quiet after the last commit in July.",
+      "retroKo": "유료 악보 구독을 대신할 수 있는지 확인하려고 만든 자체 호스팅 자동 채보 앱입니다. ByteDance 채보 모델과 MuseScore CLI를 묶어 음원 파일이나 유튜브 링크에서 PDF·MusicXML·MIDI를 뽑았고, 초보자를 위한 난이도 5단계 편곡과 태블릿 설치(PWA)까지 붙여 RTX 4080 노트북에서 상시 운영했습니다. 한 달 남짓 130여 커밋을 쌓았지만 7월 이후 개발이 멈췄고, 2026년 12월에 프로젝트들을 정리하면서 서비스를 내렸습니다.",
+      "retroEn": "A self-hosted transcription app I built to see whether it could replace a paid sheet-music subscription. It paired ByteDance's piano transcription model with the MuseScore CLI to turn an audio file or a YouTube link into PDF, MusicXML and MIDI, added five difficulty levels for beginners and a tablet-installable PWA, and ran full-time on an RTX 4080 laptop. I put in 130-odd commits over about a month, development stopped after July, and I shut the service down in December 2026 while consolidating projects.",
+      "techStack": ["Python", "PyTorch", "FastAPI", "Gradio", "MuseScore CLI", "PWA"],
+      "private": true
+    },
+    {
       "name": "Sobriety App",
       "slug": "sobriety-app",
       "bornAt": "2026",
