@@ -3,6 +3,7 @@
 Status: **approved exception**. Approver: repository owner (`writingdeveloper`), in the 2026-10-22 PT working session, choosing option A of the three presented (dated dev-only exception / keep CI red until upstream fixes / remove the Next.js ESLint rules). Expires **2026-12-31** inclusive (UTC). From 2027-01-01 the full audit fails again unless the entry is removed or renewed through a new review.
 
 **Closed 2026-12-08.**
+
 - GitHub withdrew GHSA-vfj7-8cjw-p6xm on 2026-10-23 at 12:53 UTC, and `npm audit` stopped reporting it.
 - `npm run audit:deps` then warned that the entry was unused.
 - PR #49 removed the entry. `.github/audit-exceptions.json` is now empty, so nothing expires on 2026-12-31.
