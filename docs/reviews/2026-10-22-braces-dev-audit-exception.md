@@ -2,6 +2,16 @@
 
 Status: **approved exception**. Approver: repository owner (`writingdeveloper`), in the 2026-10-22 PT working session, choosing option A of the three presented (dated dev-only exception / keep CI red until upstream fixes / remove the Next.js ESLint rules). Expires **2026-12-31** inclusive (UTC). From 2027-01-01 the full audit fails again unless the entry is removed or renewed through a new review.
 
+**Closed 2026-12-08.**
+
+- GitHub withdrew GHSA-vfj7-8cjw-p6xm on 2026-10-23 at 12:53 UTC, and `npm audit` stopped reporting it.
+- `npm run audit:deps` then warned that the entry was unused.
+- PR #49 removed the entry. `.github/audit-exceptions.json` is now empty, so nothing expires on 2026-12-31.
+- `braces` itself is unchanged: 3.0.3, dev-only, through `micromatch` 4.0.8. This review does not record why GitHub withdrew the advisory. Any new high advisory against `braces` fails the gate like any other.
+- The same PR moved `vitest` to 4.1.12. That cleared the two `@vitest/mocker` advisories listed under Limitations. On 2026-12-08, `npm audit` reported 0 vulnerabilities for both the full tree and `--omit=dev`.
+
+The rest of this document is the original 2026-10-22 record.
+
 This is the separately reviewed, time-bounded policy that the [2026-10-13 Keystatic isolation review](2026-10-13-keystatic-chokidar-runtime-isolation.md) required before PR #33 could merge.
 
 ## Identity
