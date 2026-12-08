@@ -890,23 +890,6 @@
       "screenshotAltEn": "Title screen of Normandy Cliff Defense. Over a hazy 3D beach, the Korean game title, the line \"NORMANDY CLIFF DEFENSE — 1944 · v1.2\" and a zero high score sit above a stacked menu of single play, co-op multiplayer, options and controls."
     },
     {
-      "name": "Piano Scribe",
-      "slug": "piano-scribe",
-      "descriptionKo": "오디오 파일이나 유튜브 URL을 넣으면 피아노 연주를 자동 채보해 악보(PDF·MusicXML)와 MIDI로 내보내는 로컬 도구. PyTorch 피아노 트랜스크립션 모델로 음을 추출하고 MuseScore CLI로 악보를 렌더링하며, 변환이 실패해도 부분 결과는 돌려주도록 파이프라인을 설계했습니다.",
-      "descriptionEn": "A local tool that auto-transcribes piano performances from an audio file or a YouTube URL into sheet music (PDF/MusicXML) and MIDI. It extracts notes with a PyTorch piano-transcription model and renders scores through the MuseScore CLI, with a pipeline that still returns partial results when a conversion step fails.",
-      "techStack": [
-        "Python",
-        "PyTorch",
-        "Gradio",
-        "librosa",
-        "yt-dlp",
-        "MuseScore"
-      ],
-      "status": "building",
-      "private": true,
-      "featured": false
-    },
-    {
       "name": "Observer of Lines",
       "slug": "observer-of-lines",
       "descriptionKo": "《슈타인즈 게이트》의 다이버전스 미터에서 영감받은 실시간 참여형 웹앱. Reddit의 실제 뉴스 피드를 끌어와 세계선 수치를 움직이고, 방문자가 남긴 긍정적 관측(D-메일)이 공유된 세계선을 정해진 수렴값으로 끌어당기도록 만들었습니다. 닉시관·네온 CRT 감성의 터미널 UI를 직접 구현했습니다.",
