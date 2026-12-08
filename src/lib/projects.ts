@@ -1,6 +1,6 @@
 import type { Project } from '@/types/content'
 
-export const SELECTED_WORK = ['devdeck', 'studios', 'rentrights', 'citefirst', 'juicebar'] as const
+export const SELECTED_WORK = ['minglestage', 'devdeck', 'studios', 'rentrights', 'citefirst', 'juicebar'] as const
 
 export type ProjectCaseStudyKey = 'problem' | 'decision' | 'evidence' | 'result'
 
@@ -164,9 +164,9 @@ export const HIRE_CASE_STUDIES = ['soursea', 'creator-os', 'til-shorts', 'citefi
  * Only the first six of each list render (the rest collapse into "+N more"), so
  * order is editorial, not incidental: appending new work to the end would have
  * hidden the newest and strongest entries behind older ones. Each group leads
- * with what a first-time reader should see — a shipped store game and the only
- * Unreal title, the newest live product, the one public repo with measured
- * results — and trails off into the long tail.
+ * with what a first-time reader should see — the playable public case study and
+ * the two games in active development, the live product, the one public repo
+ * with measured results — and trails off into the long tail.
  *
  * It lives here rather than in the page for the reason APP_CATEGORY does, plus
  * one the page could not offer: the home page silently drops a slug it cannot
@@ -176,6 +176,7 @@ export const HIRE_CASE_STUDIES = ['soursea', 'creator-os', 'til-shorts', 'citefi
  */
 export const HOME_GROUPS: Record<'products' | 'games' | 'tools', string[]> = {
   products: [
+    'minglestage',
     'soursea',
     'creator-os',
     'healframe',
@@ -188,13 +189,21 @@ export const HOME_GROUPS: Record<'products' | 'games' | 'tools', string[]> = {
     'transit-la',
     'kindling',
     'growgle',
+    'life-library',
+    'civic-progress-la',
     'argus-fusion',
     'observer-of-lines',
   ],
   games: [
+    'brain-vat-siege',
+    'homeward-vessel',
+    'dad-eats-soup-again',
     'coinrace',
     'wishing-stones',
     'hoverslam',
+    'project-strata',
+    'railforge',
+    'last-signal',
     'normandy-cliff-defense',
     'tantrum-tower',
     'mini-games',
@@ -210,6 +219,9 @@ export const HOME_GROUPS: Record<'products' | 'games' | 'tools', string[]> = {
     'studios',
     'til-shorts',
     'mv-analyzer',
+    'music-mv-studio',
+    'grocery-agent-reliability-lab',
+    'projector-hand-control',
     'sitedeck',
     'marketdeck',
     'notro',

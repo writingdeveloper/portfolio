@@ -224,9 +224,9 @@ describe('portfolio selection and truthful stats', () => {
     expect(getPortfolioStats(sample)).toEqual({ builds: 4, public: 3, playStore: 2, featured: 2 })
   })
 
-  it('keeps selected work to five complementary projects in editorial order', () => {
-    expect(SELECTED_WORK).toEqual(['devdeck', 'studios', 'rentrights', 'citefirst', 'juicebar'])
-    expect(new Set(SELECTED_WORK).size).toBe(5)
+  it('keeps selected work to six complementary projects in editorial order', () => {
+    expect(SELECTED_WORK).toEqual(['minglestage', 'devdeck', 'studios', 'rentrights', 'citefirst', 'juicebar'])
+    expect(new Set(SELECTED_WORK).size).toBe(6)
   })
 })
 
@@ -234,12 +234,37 @@ describe('JuiceBar ledger refresh', () => {
   const ledger = projectsData.projects as Project[]
 
   it('keeps JuiceBar in the expanded portfolio ledger', () => {
-    expect(ledger).toHaveLength(42)
+    expect(ledger).toHaveLength(54)
     const juicebar = ledger.find((project) => project.slug === 'juicebar')
     expect(juicebar).toBeDefined()
     expect(juicebar?.github).toBe('https://github.com/writingdeveloper/JuiceBar')
     expect(juicebar?.screenshot).toBe('/images/projects/juicebar.webp')
     expect(juicebar?.caseStudy?.evidenceEn).toBeTruthy()
+  })
+
+  it('shows the launched MingleStage product with a direct public destination', () => {
+    const minglestage = ledger.find((project) => project.slug === 'minglestage')
+    expect(minglestage?.status).toBe('launched')
+    expect(minglestage?.website).toBe('https://minglestage.app')
+    expect(minglestage?.private).toBe(true)
+    expect(minglestage?.screenshot).toBe('/images/projects/minglestage.webp')
+    expect(minglestage?.caseStudy?.evidenceEn).toMatch(/synthetic/)
+  })
+
+  it('links mv-analyzer to its public repository and demo', () => {
+    const mv = ledger.find((project) => project.slug === 'mv-analyzer')
+    expect(mv?.private).toBe(false)
+    expect(mv?.github).toBe('https://github.com/writingdeveloper/mv-analyzer')
+    expect(mv?.website).toBe('https://mv-analyzer.writingdeveloper.blog/')
+  })
+
+  it('keeps unreleased December 2026 work marked private and unfinished', () => {
+    for (const slug of ['homeward-vessel', 'dad-eats-soup-again', 'last-signal', 'project-strata', 'railforge']) {
+      const project = ledger.find((entry) => entry.slug === slug)
+      expect(project?.status, slug).toBe('building')
+      expect(project?.private, slug).toBe(true)
+      expect(project?.website, slug).toBeUndefined()
+    }
   })
 
   it('uses the selected-work list as the only featured set', () => {
