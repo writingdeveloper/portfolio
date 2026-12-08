@@ -1,6 +1,40 @@
 {
   "projects": [
     {
+      "name": "MingleStage",
+      "slug": "minglestage",
+      "descriptionKo": "친구들이 같은 3D 공간에 모여 영상을 함께 보고 리액션을 나누는 브라우저 기반 워치파티 서비스. 캐릭터·좌석·공개/비공개 방·DJ 재생 제어·다국어 UI를 갖춘 무료 얼리 액세스를 운영 중입니다.",
+      "descriptionEn": "A browser-based 3D watch-party space where friends sit together, watch permitted video and react in real time. Free early access includes avatars, venues, public/private rooms, DJ playback controls and EN/KO/JA UI.",
+      "techStack": [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "Colyseus",
+        "WebSockets",
+        "Docker",
+        "Playwright",
+        "Vite"
+      ],
+      "status": "launched",
+      "website": "https://minglestage.app",
+      "private": true,
+      "featured": true,
+      "updatedAt": "2026-11-28",
+      "screenshot": "/images/projects/minglestage.webp",
+      "screenshotAltKo": "MingleStage의 실제 Black Box 3D 관람 공간. 여러 캐릭터가 좌석에 앉아 스크린을 함께 바라보고 리액션합니다.",
+      "screenshotAltEn": "Actual MingleStage Black Box 3D room with characters seated together, facing a shared screen and reacting.",
+      "caseStudy": {
+        "problemKo": "단순 동시 재생에서는 친구가 곁에 있는 공간감과 모임 운영 흐름이 약했습니다.",
+        "problemEn": "Basic watch synchronization lacks a sense of shared place and an intuitive flow for hosting a small screening.",
+        "decisionKo": "웹 브라우저에 3D 좌석·캐릭터 리액션을 구현하고, 역할별 재생 제어와 방 초대 링크·공개 가입·다국어 안내를 결합했습니다. 운영은 Web/Realtime 분리, 불변 이미지, 사용자 연결 보호와 백업 검증으로 관리합니다.",
+        "decisionEn": "I combined a browser 3D venue, seats and avatar reactions with role-based playback, room invitations, open signup and multilingual guidance. Deployment separates Web and Realtime with immutable images, connection safeguards and verified backup.",
+        "evidenceKo": "2026년 10월 17일 최신 Web을 운영에 배포했습니다. 8개 합성 클라이언트의 재생 상태·권한·재접속 테스트, 실제 WebKit 로그인 가독성 검사, CI와 분산 HTTPS 확인을 수행했습니다. 이 증거는 실제 8명이 함께 영상을 본 검증과 구분됩니다.",
+        "evidenceEn": "The current Web was deployed on October 17, 2026, with isolated eight-synthetic-peer media-state and reconnect checks, real WebKit-engine sign-in contrast QA, CI and distributed HTTPS reachability probes. These tests do not imply eight humans verified audiovisual sync.",
+        "resultKo": "실제 공개 도메인에서 무료 얼리 액세스를 사용할 수 있고, 새 사용자의 입장·영상 시작·피드백을 중심으로 개선을 이어가는 단계입니다.",
+        "resultEn": "Free early access is live on the public domain. The next product cycle focuses on real users' entry, first playback and feedback rather than treating synthetic QA as human adoption."
+      }
+    },
+    {
       "name": "Soursea",
       "slug": "soursea",
       "descriptionKo": "한국→미국 셀러용 Electron 소싱 데스크톱 도구. 내장 브라우저에서 공급처 페이지를 구조화된 로컬 상품 데이터로 추출하고, 운영 보드와 MCP를 통해 Claude Code 분석까지 연결합니다.",
@@ -568,8 +602,8 @@
     {
       "name": "mv-analyzer",
       "slug": "mv-analyzer",
-      "descriptionKo": "유튜브 뮤직비디오가 왜 묻히고 왜 퍼지는지를 100% 로컬로 정량 분석하는 개인 연구 프로젝트. 구독자 대비 조회수의 상위 25편과 하위 25편을 비교하는 극단군 설계로 보컬로이드 50편을 분석하고 K-pop 50편으로 재현했습니다. 분당 컷 수(23.9 대 5.5), 중앙 샷 길이(1.5초 대 6.2초), 썸네일 텍스트 유무(9/25 대 24/25) 같은 지표에서 효과크기를 Cliff's δ로 냈고, 가사 주제·감정·곡 길이·업로드 시각처럼 갈리지 않는 항목은 장르 관습으로 따로 적었습니다. 수집은 yt-dlp, 장면 경계는 PySceneDetect, 오디오는 librosa, 장면 의미 태깅과 하드섭 OCR은 로컬 VLM(Ollama qwen2.5-vl), 가사 받아쓰기는 demucs와 faster-whisper로 처리하고 16GB VRAM 안에서 GPU 단계가 겹치지 않도록 직렬화했습니다. 1차 결과 중 프리미어 공개가 유리하다는 항목은 같은 채널 안에서 55쌍을 짝지어 다시 분석하자 효과가 사라져서(Wilcoxon p=0.46), 채널 수준 교란으로 판정하고 자기 결과를 뒤집은 기록을 그대로 남겼습니다. IMRaD 논문 초안까지 나왔고 데이터 신뢰성 검증이 끝나면 공개할 예정입니다.",
-      "descriptionEn": "A personal research project that quantitatively analyzes why some YouTube music videos travel and others are buried, running 100% locally. An extreme-group design compares the top 25 and bottom 25 by views-per-subscriber across 50 Vocaloid MVs, replicated on 50 K-pop MVs. Effect sizes are reported as Cliff's δ for cuts per minute (23.9 vs 5.5), median shot length (1.5s vs 6.2s) and whether the thumbnail carries text (9/25 vs 24/25) — and the signals that do not separate the groups (lyric themes, sentiment, song length, upload time) are written up separately as genre convention rather than quietly dropped. Collection runs on yt-dlp, scene boundaries on PySceneDetect, audio on librosa, scene tagging and hard-sub OCR on a local VLM (Ollama qwen2.5-vl), and lyric transcription on demucs plus faster-whisper, with GPU stages serialized so they never overlap inside 16 GB of VRAM. One cycle-one finding — that a premiere release helps — vanished under a within-channel matched reanalysis of 55 pairs (Wilcoxon p=0.46), so it is recorded as channel-level confounding and the project publishes the reversal of its own result. An IMRaD paper draft is complete; the code opens once data reliability is further validated.",
+      "descriptionKo": "유튜브 뮤직비디오가 왜 묻히고 왜 퍼지는지를 100% 로컬로 정량 분석하는 개인 연구 프로젝트. 구독자 대비 조회수의 상위 25편과 하위 25편을 비교하는 극단군 설계로 보컬로이드 50편을 분석하고 K-pop 50편으로 재현했습니다. 분당 컷 수(23.9 대 5.5), 중앙 샷 길이(1.5초 대 6.2초), 썸네일 텍스트 유무(9/25 대 24/25) 같은 지표에서 효과크기를 Cliff's δ로 냈고, 가사 주제·감정·곡 길이·업로드 시각처럼 갈리지 않는 항목은 장르 관습으로 따로 적었습니다. 수집은 yt-dlp, 장면 경계는 PySceneDetect, 오디오는 librosa, 장면 의미 태깅과 하드섭 OCR은 로컬 VLM(Ollama qwen2.5-vl), 가사 받아쓰기는 demucs와 faster-whisper로 처리하고 16GB VRAM 안에서 GPU 단계가 겹치지 않도록 직렬화했습니다. 1차 결과 중 프리미어 공개가 유리하다는 항목은 같은 채널 안에서 55쌍을 짝지어 다시 분석하자 효과가 사라져서(Wilcoxon p=0.46), 채널 수준 교란으로 판정하고 자기 결과를 뒤집은 기록을 그대로 남겼습니다. IMRaD 논문 초안까지 나왔습니다. 2026년 9월에 분석 도구를 Apache-2.0으로 공개했고(v0.2.0), 공개 저장소는 점검을 거친 새 히스토리로 따로 만들었습니다. 원본 출처 기록이 남은 연구 저장소는 비공개로 둡니다.",
+      "descriptionEn": "A personal research project that quantitatively analyzes why some YouTube music videos travel and others are buried, running 100% locally. An extreme-group design compares the top 25 and bottom 25 by views-per-subscriber across 50 Vocaloid MVs, replicated on 50 K-pop MVs. Effect sizes are reported as Cliff's δ for cuts per minute (23.9 vs 5.5), median shot length (1.5s vs 6.2s) and whether the thumbnail carries text (9/25 vs 24/25) — and the signals that do not separate the groups (lyric themes, sentiment, song length, upload time) are written up separately as genre convention rather than quietly dropped. Collection runs on yt-dlp, scene boundaries on PySceneDetect, audio on librosa, scene tagging and hard-sub OCR on a local VLM (Ollama qwen2.5-vl), and lyric transcription on demucs plus faster-whisper, with GPU stages serialized so they never overlap inside 16 GB of VRAM. One cycle-one finding — that a premiere release helps — vanished under a within-channel matched reanalysis of 55 pairs (Wilcoxon p=0.46), so it is recorded as channel-level confounding and the project publishes the reversal of its own result. An IMRaD paper draft is complete. The toolkit was released under Apache-2.0 in September 2026 (v0.2.0) from an audited clean-history tree, while the research repository that holds raw provenance stays private.",
       "techStack": [
         "Python",
         "yt-dlp",
@@ -582,8 +616,11 @@
         "FFmpeg"
       ],
       "status": "active",
-      "private": true,
-      "featured": false
+      "private": false,
+      "featured": false,
+      "github": "https://github.com/writingdeveloper/mv-analyzer",
+      "website": "https://mv-analyzer.writingdeveloper.blog/",
+      "updatedAt": "2026-09-09"
     },
     {
       "name": "ai-4080-ops",
@@ -957,6 +994,236 @@
       "screenshot": "/images/projects/tantrum-tower.webp",
       "screenshotAltKo": "Tantrum Tower 시작 화면. 어두운 카드 안에 노란 TANTRUM TOWER 로고와 한 줄 소개, '스토리 시작' 버튼과 쉬움·보통·어려움 난이도 선택, '현장 투입' 버튼이 있고, 그 아래 조작키 안내와 현장 이벤트 목록이 정리돼 있다.",
       "screenshotAltEn": "Tantrum Tower start screen. Inside a dark panel, the glowing yellow logo sits above a one-line Korean pitch, a story-start button, easy/normal/hard difficulty buttons and a quick-play button, with a key-binding list and a table of site events underneath."
+    },
+    {
+      "name": "BRAIN//VAT",
+      "slug": "brain-vat-siege",
+      "descriptionKo": "Three.js 보스전과 신경 컨트롤러 연구를 하나의 공개 인터랙티브 케이스 스터디로 만든 프로젝트입니다. 미학습·사전학습·온라인 적응 예측기를 같은 입력에서 비교하고, 플레이로 달라진 102개 가중치 기억을 호환 보스 몸체로 옮길 수 있습니다. 별도 연구 경로에서는 166,700-뉴런 MaleCNS 고정 connectome의 시간 상태에 작은 외부 readout을 붙여 held-out 움직임 이력 분류를 검증했습니다. 10월 13일 공개된 별도 /npc 데모에서는 제한된 관측과 목격 이벤트 기억, 세계 상태에 따른 행동 검증을 갖춘 규칙 기반 경비 NPC를 구현했습니다. 학습 모델이나 LLM NPC는 아닙니다.",
+      "descriptionEn": "A public interactive case study combining a Three.js boss fight with neural-controller research. It compares untrained, pretrained-frozen and online-adaptive predictors on the same committed inputs, and lets a player move a 102-weight learned memory cartridge into a compatible boss chassis. A separate research path keeps the 166,700-neuron MaleCNS connectome fixed and tests small external readouts over its temporal state on a held-out motion-history task. On October 13, a separate public /npc demo added a deterministic rule-driven guard with filtered observations, witnessed-event memory, and world-validated actions. It is not an LLM or trained NPC.",
+      "techStack": [
+        "JavaScript",
+        "Three.js",
+        "Node.js",
+        "Playwright",
+        "Python",
+        "C++",
+        "WebGL2",
+        "Vercel"
+      ],
+      "status": "active",
+      "website": "https://brain-vat-siege.vercel.app",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-10-13",
+      "screenshot": "/images/projects/brain-vat-siege.webp",
+      "screenshotAltKo": "BRAIN//VAT SENTINEL 보스전의 실제 Three.js 화면. 중앙의 발광 기계형 보스가 세 개의 네온 레인을 향해 공격을 준비하고 있다.",
+      "screenshotAltEn": "A real Three.js capture of the BRAIN//VAT SENTINEL boss fight, with a glowing mechanical boss preparing an attack over three neon lanes.",
+      "caseStudy": {
+        "problemKo": "신경망이 동작한다는 그래프만으로는 사용자가 무엇을 할 수 있는지, 그리고 AI의 기억·예측이 실제 플레이를 어떻게 바꾸는지 체감하기 어려웠습니다.",
+        "problemEn": "Neural telemetry alone did not make it obvious what a player could do with the system or how prediction and memory changed an actual interaction.",
+        "decisionKo": "예측을 사용자 입력 전에 잠그는 3레인 보스전을 만들고 미학습·고정 사전학습·온라인 적응 모델을 같은 회피 기록으로 비교했습니다. 이어 플레이로 변한 102개 예측 가중치만 호환 보스 chassis로 옮기는 기억 카트리지와 게임 소유 action budget을 분리했습니다. 후속 NPC 실험에서는 이동·시야·세계 이벤트·허용된 의도·NPC 위치를 브라우저의 게임 엔진이 결정하게 하고, 규칙 컨트롤러는 제한된 상위 행동만 제안하도록 분리했습니다.",
+        "decisionEn": "I built a three-lane boss fight that commits predictions before player input, compares fresh, frozen-pretrained and online-adaptive models on the same dodge trace, and separates game-owned action budgets from a 102-weight predictor memory cartridge that can move only between compatible boss chassis. A later NPC experiment keeps player movement, sight, world events, permitted intent, and NPC motion inside the authoritative local-browser simulation; the controller only proposes bounded high-level actions.",
+        "evidenceKo": "공개 production은 `/boss`, `/demo`, `/evaluation`을 외부 AI API 없이 실행합니다. SENTINEL의 실제 Chrome QA는 합법적인 키 입력으로 10회 반격 승리·무조작 패배를 모두 재현했고, 기억 카트리지는 SENTINEL에서 WRAITH로 이동 후 HP·라운드는 초기화되면서 예측 가중치만 유지됐습니다. MaleCNS 별도 평가에서는 최종 프레임만 30/90(33.3%), 36개 calibrated optic cell의 시간 상태+111개 외부 readout 파라미터가 66/90(73.3%)였으며 connectome weight SHA는 전후 동일했습니다. 2026-10-13 BVAT-37의 공개 /npc 데모는 소스 테스트 200/200과 로컬·운영 Chromium 데스크톱/모바일 QA를 통과했습니다. 목격된 첫 절도는 경고, 두 번째는 추격으로 이어지는 규칙 동작을 검증했고, 배포 커밋 일치와 브라우저 오류 0건을 기록했습니다.",
+        "evidenceEn": "The public production runs `/boss`, `/demo` and `/evaluation` without an external AI API. Real Chrome QA records a legitimate 10-counter SENTINEL victory and an unattended defeat; a saved memory cartridge moves from SENTINEL to WRAITH while HP and round state reset and only predictor weights persist. In a separate MaleCNS test, final-frame-only scoring is 30/90 (33.3%) while temporal state from 36 calibrated optic cells plus a 111-parameter external readout reaches 66/90 (73.3%); the connectome-weight SHA is unchanged before and after. BVAT-37 on 2026-10-13 adds a verified playable /npc public demo: 200/200 source tests, local and deployed Chromium desktop/mobile checks, and deterministic first-warning / second-pursuit witnessed-theft behavior. Production /npc and its source commit identity were verified; zero JavaScript errors were reported in the dated run.",
+        "resultKo": "결과는 단순 AI 데모가 아니라 플레이 가능한 3D 시스템, 재현 가능한 평가, 명시적 권한 경계, 기억 이식 실험과 고정 connectome readout 연구를 한 공개 케이스 스터디로 묶은 것입니다. NPC 실험은 단일 규칙 기반 브라우저 시뮬레이션으로, 학습된 사회적 기억·LLM 대화·실제 멀티플레이 권한이나 사람의 재미 검증을 뜻하지 않습니다.",
+        "resultEn": "The result is a public case study that joins a playable 3D system with reproducible evaluation, explicit action boundaries, compatible memory transfer, and fixed-connectome readout experiments instead of presenting a neural model as a black-box demo. The NPC experiment is a single rule-based, session-local browser toy—not learned social memory, LLM dialogue, real multiplayer authority, or human-validated game quality."
+      }
+    },
+    {
+      "name": "RailForge",
+      "slug": "railforge",
+      "descriptionKo": "철도 건설·운영·운전을 하나의 3D 웹 세계에서 연결하려는 브라우저 게임 프로토타입입니다. 선로 곡선·대차 움직임·연동장치·공유 운전 권한을 독립 실험으로 검증하고 있습니다. 현재 개발·테스트 중인 연구 프로젝트이며 정식 멀티플레이 게임으로 출시하지 않았습니다.",
+      "descriptionEn": "A research-first 3D browser railway prototype combining network construction, dispatch, and direct train driving. Separate experiments probe spline/bogie motion, interlocking, multiplayer authority, and a playable two-town loop. The integrated multiplayer game is not a public release.",
+      "techStack": [
+        "TypeScript",
+        "Three.js",
+        "Vite",
+        "Vitest"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-11-12",
+      "caseStudy": {
+        "problemKo": "철도 시뮬레이션에서 네트워크 설계·운영·운전자 조작을 같은 세계의 일관된 상태로 연결하기 어렵습니다.",
+        "problemEn": "Railway games often separate network planning, dispatch operations, and interactive driving into disconnected experiences.",
+        "decisionKo": "하나의 거대한 게임을 먼저 만들기보다 선형·대차·분기기 연동·공유 권한의 핵심 위험을 작은 독립 실험으로 분해했습니다.",
+        "decisionEn": "Instead of declaring a full game complete, I split core risks into isolated experiments for rail geometry, bogies, interlocking, and shared driving authority.",
+        "evidenceKo": "RailForge 저장소에 Three.js/Vite 기반 playable-toy, dispatcher, multiplayer 및 spline-bogie 실험 코드와 검사 스크립트가 존재합니다. 일부 작업은 미커밋이며 전체 플레이 경험 검증은 별도입니다.",
+        "evidenceEn": "The repository contains a Three.js/Vite playable-toy and separate dispatcher, multiplayer, and spline-bogie experiments with verification scripts. Some work remains uncommitted; end-to-end player acceptance is a separate gate.",
+        "resultKo": "연구용 프로토타입과 기술 실험 단계입니다. 안정적인 정식 출시나 만족스러운 전체 게임플레이는 아직 입증하지 않았습니다.",
+        "resultEn": "Prototype and engineering research only. Stable public launch and accepted end-to-end gameplay have not been demonstrated."
+      }
+    },
+    {
+      "name": "Project STRATA",
+      "slug": "project-strata",
+      "descriptionKo": "거대한 폐허 산업 도시를 탐험하며 시설을 복구하는 Unreal Engine 5.8 싱글플레이 게임 기술 스파이크입니다. 차량 MULE과 인프라 퍼즐의 핵심 감각을 검증하고 있으며 30~45분 버티컬 슬라이스 승인 전에는 정식 제작·출시로 주장하지 않습니다.",
+      "descriptionEn": "An Unreal Engine 5.8 technical spike for an atmospheric, vehicle-led exploration game set in a vast abandoned industrial city. MULE traversal and infrastructure-reactivation puzzles remain subject to a 30–45-minute vertical-slice acceptance gate; it is not a shipped game.",
+      "techStack": [
+        "Unreal Engine 5.8",
+        "3D Gameplay",
+        "Prototyping"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-10-06",
+      "caseStudy": {
+        "problemKo": "전투 없이 이동·탐색·시설 복구만으로 몰입도 있는 게임 흐름이 성립하는지 검증해야 했습니다.",
+        "problemEn": "The central question is whether traversal, discovery, and restoring dead infrastructure form a satisfying loop without combat.",
+        "decisionKo": "전면 제작보다 MULE 이동·환경 탐색·복구의 시각적 보상이 연결되는 버티컬 슬라이스를 먼저 설정했습니다.",
+        "decisionEn": "I set a vertical-slice gate for MULE traversal, environmental exploration, and visible world-state changes before committing to full production.",
+        "evidenceKo": "project-strata 저장소의 Strata.uproject와 설계·QA 문서, 2026-10-06 커밋을 확인했습니다. 게임플레이 수용 QA는 미완료입니다.",
+        "evidenceEn": "The repository contains a Strata.uproject, implementation and QA plans, and a 2026-10-06 committed technical-spike update. Gameplay acceptance remains open.",
+        "resultKo": "Unreal 기술 검증 단계로 플레이 가능성과 재미가 충분히 입증되지 않아 출시작으로 표시하지 않습니다.",
+        "resultEn": "An Unreal feasibility experiment, not a released product. Full gameplay and fun-factor acceptance remain open."
+      }
+    },
+    {
+      "name": "Music / MV Studio",
+      "slug": "music-mv-studio",
+      "descriptionKo": "여러 로컬 생성 모델의 음악 결과물을 원본 이동 없이 프로젝트 단위로 정리하고 비교·선정하며 MV 컷을 계획하는 비공개 제작 도구입니다. 노트북의 WebUI·SQLite와 데스크톱의 생성 작업을 연결하고 있지만 실제 H3 렌더 제출 연동은 아직 구현 중입니다.",
+      "descriptionEn": "A private project-first control surface for multi-model music and music-video creation. It catalogs immutable generator outputs across two machines, supports A/B listening and approval states, and plans MV shots. H3 render submission remains explicitly unwired.",
+      "techStack": [
+        "Node.js",
+        "SQLite",
+        "Vite",
+        "Python",
+        "ComfyUI"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-12-02",
+      "caseStudy": {
+        "problemKo": "음악 모델마다 산재한 생성 결과를 원본을 훼손하지 않고 비교·선정·영상화하기 어렵습니다.",
+        "problemEn": "Music-model outputs become scattered artifacts, making review, version selection, and MV planning hard without mutating source files.",
+        "decisionKo": "엔진 출력 폴더는 읽기 전용 이력으로 유지하고, 작업 상태·승인·A/B 비교·스토리보드와 작업 큐를 별도 SQLite 카탈로그로 관리합니다.",
+        "decisionEn": "I leave engine output folders immutable while a SQLite catalog manages project state, approvals, synchronized A/B review, MV shot windows, and queued work.",
+        "evidenceKo": "music-mv-studio README와 구현에 WebUI, SQLite 카탈로그, lazy 오디오 캐시, A/B 청취, 검증 스크립트가 있으며 H3 워크플로 바인딩 미완료가 명시되어 있습니다.",
+        "evidenceEn": "The music-mv-studio README and implementation document its WebUI, SQLite catalog, lazy audio cache, A/B listening, and QA scripts; H3 workflow binding is explicitly incomplete.",
+        "resultKo": "개인 연구·제작 과정에서 사용하는 비공개 도구입니다. 공개 음악 SaaS나 완성된 자동 MV 제작기로 오인하지 않도록 구분합니다.",
+        "resultEn": "A private creative-workflow tool under active development, not a public music SaaS or finished automated MV generator."
+      }
+    },
+    {
+      "name": "Homeward Vessel",
+      "slug": "homeward-vessel",
+      "descriptionKo": "멸망 이후 혼자 남은 항해자가 거대한 화물선을 생활 기반으로 삼는 3D 생존 게임의 Unreal Engine 5.8 개발판입니다. 길이 약 190m의 가상 화물선을 선교에서 조종하고, 움직이는 선체 위를 걸어 선실까지 내려가며, 좌현 구조정을 내려 몰고 나갔다가 다시 끌어올릴 수 있습니다. Chaos 강체와 Water 부력에 엔진 출력 지연과 조타각 제한을 더했고, 렌더링과 수면 높이 조회가 같은 Gerstner 파도 데이터를 씁니다. 2026년 12월 5일 Windows 패키지에서 자동 항해와 새 접근 경로 28개를 검증했습니다. 섬 상륙, 수리·자원·제작 루프, 이야기, 저장은 아직 만들지 않았고 공개 빌드도 없습니다. 정비 카트 소품 하나는 이미지 생성 모델과 이미지→3D 도구로 만들었고 표면 질감에는 CC0 자료를 썼습니다.",
+      "descriptionEn": "An Unreal Engine 5.8 development build of a 3D survival game in which a lone sailor lives aboard a huge cargo ship after a collapse. You steer a fictional ship about 190 m long from the bridge, walk the moving hull down to the cabin, and lower a rescue boat from the port davit, drive it and hoist it back. It uses Chaos rigid bodies and Water buoyancy with delayed engine response and a rudder-angle limit, and rendering and water-height queries read the same Gerstner wave data. On December 5, 2026 the Windows package passed an automated voyage and checks of 28 new access paths. Island landings, the repair, resource and crafting loop, story and saving are not built yet, and there is no public build. One maintenance-cart prop was made with an image model and an image-to-3D tool, and the surface textures come from CC0 sources.",
+      "techStack": [
+        "Unreal Engine 5.8",
+        "C++",
+        "Chaos Physics",
+        "Water plugin"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-12-06",
+      "screenshot": "/images/projects/homeward-vessel.webp",
+      "screenshotAltKo": "Homeward Vessel Windows 패키지의 실제 화면. 맑은 날 잔잔한 바다에 크레인 두 대를 실은 화물선이 떠 있고, 왼쪽 위 HUD에 속도와 방위, 엔진 명령이 표시된다.",
+      "screenshotAltEn": "A real capture from the Homeward Vessel Windows package: a cargo ship with two deck cranes on a calm sea under a clear sky, with speed, heading and engine order in the HUD at top left."
+    },
+    {
+      "name": "Dad Eats Soup Again",
+      "slug": "dad-eats-soup-again",
+      "descriptionKo": "매일 같은 수프가 올라오는 식탁을 바꿔 보려고 요리에 도전하는 초보자의 이야기에서 출발한 3D 요리 게임입니다. Godot 4.7.2와 타입을 명시한 GDScript로 만들고 있습니다. 김치찌개 한 끼에서 양념·물·두부를 넣는 순서와 졸이기·젓기 선택에 따라 질감과 간, 분량이 달라지고, 식탁에서 결과와 그 원인을 확인합니다. 주방과 음식은 Godot에서 직접 만든 절차형 메시입니다. 식사 규칙과 씬은 자동 테스트로 확인했고, 자동 상태 탐색으로 도달한 READY 상태 396개에서 차림과 분량 보존을 검사했습니다. 웹 미리보기는 비공개이고, 처음 하는 사람이 이해하고 재미를 느끼는지는 아직 사람 플레이로 확인하지 못했습니다. 1인칭 자유 주방과 직접 조리 방식은 별도 브랜치에서 실험하고 있습니다.",
+      "descriptionEn": "A 3D cooking game that starts from a beginner cook trying to change a household's endless soup dinners. It is built in Godot 4.7.2 with typed GDScript. In one kimchi-stew meal, the order in which you add seasoning, water and tofu, and whether you simmer or stir, changes texture, saltiness and portions, and the table shows the result and why it happened. The kitchen and food are procedural meshes made directly in Godot. Meal rules and scenes are covered by automated tests, and an automated state search checked serving and portion conservation across 396 reachable READY states. The web preview is private, and whether a first-time player understands the game and enjoys it has not yet been observed with real players. A first-person free kitchen and a hands-on cooking mode are being tried on separate branches.",
+      "techStack": [
+        "Godot 4.7",
+        "GDScript",
+        "Node.js"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-12-04",
+      "screenshot": "/images/projects/dad-eats-soup-again.webp",
+      "screenshotAltKo": "Dad Eats Soup Again 웹 미리보기 실제 화면의 일부. 식탁 위 냄비에 두부를 넣은 김치찌개가 끓고 있고 그 뒤에 안경을 쓴 인물이 서 있다. 왼쪽 위에 '오늘은 수프 말고'라는 제목이 보인다.",
+      "screenshotAltEn": "Part of a real capture of the Dad Eats Soup Again web preview: kimchi stew with tofu simmering in a pot on the table, a figure in glasses standing behind it, and a Korean title at top left that reads \"Not soup today\"."
+    },
+    {
+      "name": "LAST SIGNAL",
+      "slug": "last-signal",
+      "descriptionKo": "모든 교신이 끊긴 외딴 관측소에서 마지막 신호만 계속 송출되는 순간을 담으려는 독립 3D 단편입니다. 이미지→3D→리토폴로지→PBR→Blender로 이어지는 에셋 파이프라인을 먼저 검증한 뒤 관측소 조합, 레인저 전초, 화재 감시탑 장면을 차례로 만들며 스틸과 짧은 모션 프리뷰를 남겼습니다. AI로 만든 에셋 후보와 Blender에서 따로 만든 정밀 수신기 모델을 함께 씁니다. 최종 단편은 완성하지 않았고, 독립 검수와 최종 승인도 아직 거치지 않았습니다.",
+      "descriptionEn": "An independent 3D short about a remote station that keeps transmitting one last signal after all contact is lost. I first validated an asset pipeline that runs image → 3D → retopology → PBR → Blender, then built an observatory assembly, a ranger outpost and a fire-lookout scene in turn, keeping stills and short motion previews. It combines AI-generated asset candidates with a precision receiver modelled separately in Blender. The final short is not finished, and it has not yet been through independent review or final approval.",
+      "techStack": [
+        "Blender",
+        "Spellcast3D",
+        "Image-to-3D"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-12-02"
+    },
+    {
+      "name": "Projector Hand Control",
+      "slug": "projector-hand-control",
+      "descriptionKo": "웹캠으로 손을 인식해 의자나 소파에 앉은 채 프로젝터·외부 모니터·TV의 Windows 포인터를 움직이는 실험용 앱입니다. 검지로 포인터를 상대 이동하고, 엄지와 검지를 맞대 클릭하고, 두 손가락으로 스크롤하며, 손바닥을 1초쯤 펴거나 F8을 눌러 일시정지합니다. HDMI 구성이나 대상 모니터 좌표가 바뀌면 입력을 다른 화면으로 넘기지 않고 멈춥니다. PySide6와 MediaPipe Hand Landmarker로 만들었고, 포인터 링은 클릭이 통과하는 투명 오버레이로 그립니다. 패키지 빌드가 다른 노트북의 카메라를 열고 30프레임 추론을 돌리는 것까지 확인했습니다. 실제 손 제스처 조작과 휴대폰 카메라 연결은 아직 검증하지 못했고 공개 릴리스도 아닙니다.",
+      "descriptionEn": "An experimental Windows app that tracks a hand through a webcam so you can move the pointer on a projector, external monitor or TV from a chair or couch. The index finger moves the pointer relatively, a thumb-and-index pinch clicks, two raised fingers scroll, and an open palm held for about a second or F8 pauses control. If the HDMI topology or the target monitor coordinates change, it pauses instead of sending input to another screen. It is built with PySide6 and the MediaPipe Hand Landmarker, and the pointer ring is drawn in a transparent click-through overlay. The packaged build has opened the camera on a second laptop and run a 30-frame inference test. Real hand-gesture control and the phone-camera connection are not verified yet, and it is not a public release.",
+      "techStack": [
+        "Python",
+        "PySide6",
+        "MediaPipe",
+        "PyInstaller"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-11-23"
+    },
+    {
+      "name": "LA Civic Progress",
+      "slug": "civic-progress-la",
+      "descriptionKo": "LA 주민이 관심 있는 민원이 어떻게 처리되는지 따라가 볼 수 있게 하려는 시민 참여 앱 프로토타입입니다. 시 서비스가 아니며 실제 처리는 LA시와 담당 부서가 합니다. 독립 계정과 Google 로그인, 회원별 비공개 Following을 Next.js·Better Auth·PostgreSQL 웹과 권한을 제한한 Python 워커로 구현했습니다. 공개 접수번호만으로 신고자 본인이라고 인정하지 않고, Closed 상태를 현장이 개선됐다는 뜻으로 단정하지 않습니다. 탈퇴 의도는 데이터베이스 밖의 보호 기록에 먼저 남기고, 백업을 복원한 뒤에도 그 삭제를 다시 적용하는 절차를 실제 PostgreSQL 백업·복원으로 시험했습니다. 2026년 11월 14일 기준 웹 테스트 63개와 배포 절차 검사 16개가 통과했습니다. 지금은 비공개로만 배포돼 있고, 공개 도메인과 실제 Google 동의 화면 검증은 남아 있습니다.",
+      "descriptionEn": "A prototype civic app that lets Los Angeles residents follow how the service requests they care about are handled. It is not a City service, and the actual work is done by the City and its departments. Independent accounts, Google sign-in and a private per-member Following list run on a Next.js, Better Auth and PostgreSQL web app with a restricted Python worker. A public request number is never accepted as proof that someone filed the request, and a Closed status is not treated as proof that the street was fixed. A member's intent to leave is first written to a protected record outside the database, and the procedure that re-applies that deletion after a backup restore was tested with a real PostgreSQL backup and restore. As of November 14, 2026, 63 web tests and 16 deployment-process checks pass. It is deployed privately only, and the public domain and a real Google consent flow are still to be verified.",
+      "techStack": [
+        "Next.js",
+        "Better Auth",
+        "PostgreSQL",
+        "Python",
+        "Docker"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-11-15"
+    },
+    {
+      "name": "Grocery Agent Reliability Lab",
+      "slug": "grocery-agent-reliability-lab",
+      "descriptionKo": "장보기 에이전트가 낸 제안을 그대로 실행하지 않고, 신뢰할 수 있는 카탈로그·재고와 대조해 통과시키거나 보류하는 방법을 실험한 소형 프로토타입입니다. 합성 데이터만 쓰고 실제 구매는 하지 않습니다. 모델 제안을 엄격한 JSON으로 받은 뒤 결정론적 검증기가 수량, 센트 단위 예산, 재고, 알레르기 정보를 확인하고, 정보가 없으면 추측하지 않고 보류합니다. 직접 라벨링한 35개 사례(유효 10, 무효 25)에서 유효 10개는 모두 통과했고 무효 25개는 모두 보류됐습니다. 로컬 qwen3:4b 모델에 같은 요청 4개를 보냈을 때는 후보를 미리 거른 쪽이 입력 토큰을 72.4% 덜 썼고 수락은 0건에서 1건으로 늘었습니다. 요청 4개짜리 탐색 실험이어서 모델 평가로 일반화할 수는 없습니다.",
+      "descriptionEn": "A small prototype that tests how to check a grocery agent's proposal against a trusted catalog and inventory before accepting it or holding it for review. It uses only synthetic data and never executes a purchase. The model proposal is parsed as strict JSON, then a deterministic validator checks quantities, an integer-cent budget, availability and allergen metadata, and holds the proposal instead of guessing when data is missing. On 35 hand-labeled cases (10 valid, 25 invalid), all 10 valid cases passed and all 25 invalid cases were held. With a local qwen3:4b model on the same four requests, filtering candidates first used 72.4% fewer input tokens and raised accepted proposals from 0 to 1. It is an exploratory four-request probe and does not generalize to a model evaluation.",
+      "techStack": [
+        "Python",
+        "Ollama",
+        "unittest"
+      ],
+      "status": "active",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "name": "Life Library",
+      "slug": "life-library",
+      "descriptionKo": "종이 일기를 비공개 개인 서재에 보관하고, 작성자가 승인한 짧은 발췌만 나누고, 실제 독자의 편지가 다시 서재와 종이 공책으로 돌아오는 경험을 설계한 서비스입니다. Life Library는 작업용 이름입니다. 초기 시장은 미국, 제품 언어는 영어로 잡았습니다. 2026년 11월 23일 기준으로 접근 제어 뒤의 운영자 전용 HTTPS 미리보기가 동작하고, 암호화한 전체 백업의 원격 해시 검증과 격리된 PostgreSQL 복원을 확인했습니다. 일반 공개 파일럿은 막아 둔 상태입니다. 민감한 계정 삭제용 재인증, 법률·개인정보 검토, 실제 참가자 동의가 아직 충족되지 않았습니다.",
+      "descriptionEn": "A service designed around paper journals: they are kept in a private personal library, only short excerpts the writer approves are shared, and letters from real readers come back to the library and to the paper notebook. Life Library is a working title. The first market is the United States and the product language is English. As of November 23, 2026, an operator-only HTTPS preview runs behind access control, and an encrypted full backup has been verified by remote hash and restored into an isolated PostgreSQL instance. The public pilot is blocked. Re-authentication for sensitive account deletion, legal and privacy review, and consent from real participants are not yet in place.",
+      "techStack": [
+        "TypeScript",
+        "React",
+        "PostgreSQL",
+        "Playwright",
+        "Vitest",
+        "Docker"
+      ],
+      "status": "building",
+      "private": true,
+      "featured": false,
+      "updatedAt": "2026-11-23"
     }
   ]
 }
